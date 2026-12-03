@@ -125,7 +125,7 @@ var scanner = new FileScanService(new FileScannerOptions
 });
 ```
 
-- **Requirements:** the host must be allowed to start a child process and have the .NET 10 runtime installed.
+- **Requirements:** the host must be allowed to start a child process and have the .NET 8 runtime installed.
   On **Azure App Service** use a dedicated plan (**B1+**) or a Linux container — Free/Shared restrict child
   processes. Validate in the target environment before adopting.
 - **No silent fallback:** if the worker is missing or cannot start, the scan is `NotInspected` — a missing
@@ -140,10 +140,10 @@ var scanner = new FileScanService(new FileScannerOptions
   See [SECURITY.md](SECURITY.md).
 - The antivirus (`IVirusScanner`) and the structural validation stay in the host process.
 
-To produce the NuGet package locally: `dotnet pack FileScan.Core -c Release -o artifacts`.
+To produce the NuGet package locally: `dotnet pack FileScan.Core/FileScan.Core.csproj -c Release -o artifacts`.
 
 Releases are published by tagging (`git tag v0.4.0 && git push origin v0.4.0`) to
-**[nuget.org](https://www.nuget.org/packages/FileScan.Core)** (via Trusted Publishing / OIDC —
+**[nuget.org](https://www.nuget.org/packages/FileScan.CoreNet8)** (via Trusted Publishing / OIDC —
 no long-lived keys) and to **GitHub Packages**. Before hashing, package ZIP timestamps are
 normalized to the commit timestamp, so a retry of the same tag recreates the same artifact rather
 than masking or inventing a hash divergence. On nuget.org reruns, only the repository-added
@@ -155,7 +155,7 @@ records its own SHA-256. GitHub Packages is the package mirror (`.nupkg`); it is
 symbol server.
 
 ```bash
-dotnet add package FileScan.Core
+dotnet add package FileScan.CoreNet8
 ```
 
 GitHub Packages (`https://nuget.pkg.github.com/vhbfcode/index.json`) remains as a mirror; it

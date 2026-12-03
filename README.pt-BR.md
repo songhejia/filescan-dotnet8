@@ -125,7 +125,7 @@ var scanner = new FileScanService(new FileScannerOptions
 });
 ```
 
-- **Requisitos:** o hospedeiro precisa poder iniciar um processo filho e ter o runtime .NET 10 instalado. No
+- **Requisitos:** o hospedeiro precisa poder iniciar um processo filho e ter o runtime .NET 8 instalado. No
   **Azure App Service** use plano dedicado (**B1+**) ou contêiner Linux — Free/Shared restringem processos
   filhos. Valide no ambiente alvo antes de adotar.
 - **Sem fallback silencioso:** worker ausente ou impossível de iniciar ⇒ o scan dá `NotInspected`: worker ou host
@@ -140,10 +140,10 @@ var scanner = new FileScanService(new FileScannerOptions
   Ver [SECURITY.md](SECURITY.md).
 - O antivírus (`IVirusScanner`) e a validação estrutural continuam no processo hospedeiro.
 
-Para gerar o pacote NuGet localmente: `dotnet pack FileScan.Core -c Release -o artifacts`.
+Para gerar o pacote NuGet localmente: `dotnet pack FileScan.Core/FileScan.Core.csproj -c Release -o artifacts`.
 
 Releases são publicados via tag (`git tag v0.4.0 && git push origin v0.4.0`) no
-**[nuget.org](https://www.nuget.org/packages/FileScan.Core)** (via Trusted Publishing / OIDC —
+**[nuget.org](https://www.nuget.org/packages/FileScan.CoreNet8)** (via Trusted Publishing / OIDC —
 sem chave de longa duração) e no **GitHub Packages**. Antes do hash, os timestamps ZIP do pacote
 são normalizados para o timestamp do commit; assim, o retry da mesma tag recria o mesmo artefato,
 sem mascarar nem inventar divergência de hash. Em reruns do nuget.org, somente a entrada
@@ -155,7 +155,7 @@ e registra seu próprio SHA-256. O GitHub Packages é o espelho do pacote (`.nup
 como servidor de símbolos.
 
 ```bash
-dotnet add package FileScan.Core
+dotnet add package FileScan.CoreNet8
 ```
 
 O GitHub Packages (`https://nuget.pkg.github.com/vhbfcode/index.json`) fica como espelho; ele

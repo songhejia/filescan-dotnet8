@@ -3,7 +3,7 @@
   <!--
     FileScan.Worker — processo filho que executa o estágio de conteúdo do FileScanService (onde o PdfPig abre o PDF).
     Um estouro de pilha no PdfDocument.Open mata ESTE processo, não o hospedeiro. Protocolo: stdin/stdout
-    (ver FileScan.Core/Isolation/WorkerProtocol.cs). NÃO é um pacote: vai DENTRO do nupkg do FileScan.Core
+    (ver FileScan.Core/Isolation/WorkerProtocol.cs). NÃO é um pacote: vai DENTRO do nupkg do FileScan.CoreNet8
     (pasta tools/filescan-worker, copiada como filescan-worker/ para o output e o publish do consumidor).
 
     Compila os fontes do Core em vez de referenciá-lo: o Core embute o worker no pacote, então um

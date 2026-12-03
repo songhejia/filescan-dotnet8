@@ -6,6 +6,8 @@ plano: PLANO-026 do Fenix (decisão D4), ticket de adoção T-343 do Fenix
 branch: feature/open-isolado (da main c98e989)
 ---
 
+> Registro histórico: o ticket foi escrito com .NET 10; a branch atual tem todos os projetos em `net8.0`.
+
 # FS-040 — `PdfDocument.Open` isolado em processo worker
 
 ## Contexto

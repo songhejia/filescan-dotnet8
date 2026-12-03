@@ -1,5 +1,16 @@
 # Changelog
 
+## Unreleased — .NET 8
+
+> All projects now target `net8.0` (including the isolated worker and the `eng` fixtures/smoke). The worker is
+> framework-dependent on .NET 8, so hosts must have the **.NET 8 runtime** installed — even when the host app
+> targets a newer major version, since the worker does not roll forward across majors. The test host dependency
+> moved to `Microsoft.AspNetCore.Mvc.Testing` 8.0.31; the remaining packages already supported net8.0. The NuGet
+> package ID is now `FileScan.CoreNet8` (version 0.5.0); assembly/namespace/project folder and worker artifacts keep
+> the original `FileScan.*` names. The auto-import file was renamed to `build/FileScan.CoreNet8.targets` so NuGet
+> imports it for the new ID. Repository metadata points to the fork. The 0.4.0 entry below records the
+> .NET 10 runtime that release originally shipped with.
+
 ## 0.4.0
 
 > **`PdfDocument.Open` now runs in a separate worker process, by default.** The PdfPig 0.1.16 parser recurses

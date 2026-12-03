@@ -1,7 +1,7 @@
 [CmdletBinding()]
 param(
     [Parameter(Mandatory)] [string] $PackageDirectory,
-    [string] $Version = '0.4.0'
+    [string] $Version = '0.5.0'
 )
 
 $ErrorActionPreference = 'Stop'
@@ -10,7 +10,7 @@ $resolvedSource = (Resolve-Path -LiteralPath $PackageDirectory).Path
 
 # Conteúdo do pacote: o worker TEM de estar dentro do nupkg (e não pode virar dependência do nuspec).
 Add-Type -AssemblyName System.IO.Compression.FileSystem
-$nupkg = Join-Path $resolvedSource "FileScan.Core.$Version.nupkg"
+$nupkg = Join-Path $resolvedSource "FileScan.CoreNet8.$Version.nupkg"
 if (-not (Test-Path -LiteralPath $nupkg)) { throw "Pacote não encontrado: $nupkg" }
 $zip = [IO.Compression.ZipFile]::OpenRead($nupkg)
 try {
@@ -19,7 +19,7 @@ try {
             'tools/filescan-worker/FileScan.Worker.dll',
             'tools/filescan-worker/FileScan.Worker.runtimeconfig.json',
             'tools/filescan-worker/FileScan.Worker.deps.json',
-            'build/FileScan.Core.targets')) {
+            'build/FileScan.CoreNet8.targets')) {
         if ($names -notcontains $required) { throw "Pacote sem '$required'." }
     }
     $nuspecEntry = $zip.Entries | Where-Object { $_.FullName -like '*.nuspec' } | Select-Object -First 1

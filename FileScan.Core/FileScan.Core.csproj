@@ -15,12 +15,12 @@
 
   <!-- Metadado do pacote NuGet -->
   <PropertyGroup>
-    <PackageId>FileScan.Core</PackageId>
+    <PackageId>FileScan.CoreNet8</PackageId>
     <Authors>Vitor Fallavena</Authors>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <PackageReadmeFile>README.md</PackageReadmeFile>
-    <PackageProjectUrl>https://github.com/vhbfcode/filescan-dotnet</PackageProjectUrl>
-    <RepositoryUrl>https://github.com/vhbfcode/filescan-dotnet</RepositoryUrl>
+    <PackageProjectUrl>https://github.com/songhejia/filescan-dotnet8</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/songhejia/filescan-dotnet8</RepositoryUrl>
     <RepositoryType>git</RepositoryType>
     <PackageTags>file-validation;upload-security;pdf;javascript-detection;macro-detection;csv-injection;owasp;mime;magic-bytes;antivirus;security</PackageTags>
     <PackageReleaseNotes>See https://github.com/vhbfcode/filescan-dotnet/releases</PackageReleaseNotes>
@@ -45,7 +45,7 @@
   <ItemGroup>
     <ProjectReference Include="..\FileScan.Worker\FileScan.Worker.csproj"
                       ReferenceOutputAssembly="false" PrivateAssets="all" />
-    <None Include="build\FileScan.Core.targets" Pack="true" PackagePath="build\;buildTransitive\" />
+    <None Include="build\FileScan.CoreNet8.targets" Pack="true" PackagePath="build\;buildTransitive\" />
   </ItemGroup>
 
   <Target Name="IncludeWorkerFiles" DependsOnTargets="ResolveProjectReferences"

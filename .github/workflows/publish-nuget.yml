@@ -1,4 +1,4 @@
-# Publica o FileScan.Core no GitHub Packages E no nuget.org a cada tag de versão.
+# Publica o FileScan.CoreNet8 no GitHub Packages E no destino NuGet a cada tag de versão.
 #
 # Fluxo de release:
 #   git tag v0.3.0 && git push origin v0.3.0
@@ -9,8 +9,8 @@
 # - GitHub Packages: GITHUB_TOKEN do próprio workflow (permissions.packages: write).
 # - nuget.org: Trusted Publishing (OIDC) — permissions.id-token: write emite o token
 #   OIDC, e a action NuGet/login o troca por uma API key efêmera (~1h) validada
-#   contra a policy cadastrada no perfil do nuget.org (owner=vhbfcode,
-#   repo=filescan-dotnet, workflow=publish-nuget.yml). Sem chave de longa duração.
+#   contra a policy cadastrada no perfil do nuget.org (owner=songhejia,
+#   repo=filescan-dotnet8, workflow=publish-nuget.yml). Sem chave de longa duração.
 name: publish-nuget
 
 on:
@@ -29,6 +29,8 @@ jobs:
       # SHAs imutáveis conferidos nos repositórios oficiais em 2026-08-31.
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
+      # SDK 10 é apenas a toolchain de build (o formato .slnx exige SDK 9+);
+      # todos os projetos compilam para net8.0 e o worker exige runtime .NET 8.
       - uses: actions/setup-dotnet@67a3573c9a986a3f9c594539f4ab511d57bb3ce9 # v4
         with:
           dotnet-version: 10.0.x
@@ -56,8 +58,8 @@ jobs:
             -p:Version="$VERSION" \
             -p:ContinuousIntegrationBuild=true \
             -p:RepositoryCommit="$GITHUB_SHA"
-          PACKAGE="artifacts/FileScan.Core.${VERSION}.nupkg"
-          SYMBOL_PACKAGE="artifacts/FileScan.Core.${VERSION}.snupkg"
+          PACKAGE="artifacts/FileScan.CoreNet8.${VERSION}.nupkg"
+          SYMBOL_PACKAGE="artifacts/FileScan.CoreNet8.${VERSION}.snupkg"
           test -f "$PACKAGE"
           test -f "$SYMBOL_PACKAGE"
           COMMIT_TIMESTAMP="$(git show -s --format=%cI "$GITHUB_SHA")"
@@ -87,7 +89,7 @@ jobs:
       - name: Preservar artefato candidato antes da promoção
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
-          name: FileScan.Core-${{ steps.pack.outputs.version }}-${{ github.sha }}
+          name: FileScan.CoreNet8-${{ steps.pack.outputs.version }}-${{ github.sha }}
           path: |
             artifacts/*.nupkg
             artifacts/*.snupkg
@@ -102,7 +104,7 @@ jobs:
         id: nuget-login
         continue-on-error: true
         with:
-          user: vhbf # username (perfil) do nuget.org dono da policy
+          user: songhejia # username (perfil) do nuget.org dono da policy
 
       # nuget.org é o primário. O script consulta a versão remota e só considera um rerun
       # idempotente quando o SHA-256 existente coincide com o artefato deste commit.
@@ -114,7 +116,7 @@ jobs:
         run: >-
           ./eng/Push-NuGetWithHash.ps1
           -PackagePath '${{ steps.pack.outputs.package }}'
-          -PackageId 'FileScan.Core'
+          -PackageId 'FileScan.CoreNet8'
           -Version '${{ steps.pack.outputs.version }}'
           -Source 'https://api.nuget.org/v3/index.json'
           -ApiKey '${{ steps.nuget-login.outputs.NUGET_API_KEY }}'
@@ -143,7 +145,7 @@ jobs:
         run: >-
           ./eng/Push-NuGetWithHash.ps1
           -PackagePath '${{ steps.pack.outputs.package }}'
-          -PackageId 'FileScan.Core'
+          -PackageId 'FileScan.CoreNet8'
           -Version '${{ steps.pack.outputs.version }}'
           -Source 'https://nuget.pkg.github.com/${{ github.repository_owner }}/index.json'
           -ApiKey '${{ secrets.GITHUB_TOKEN }}'
@@ -157,7 +159,7 @@ jobs:
           # Aspas SIMPLES: os valores carregam crases de markdown, e em string PowerShell de
           # aspas duplas a crase é caractere de escape — um `" no fim escaparia a aspa de
           # fechamento e quebraria o parse do passo inteiro.
-          '## Promoção FileScan.Core ${{ steps.pack.outputs.version }}' >> $env:GITHUB_STEP_SUMMARY
+          '## Promoção FileScan.CoreNet8 ${{ steps.pack.outputs.version }}' >> $env:GITHUB_STEP_SUMMARY
           '- commit: `${{ github.sha }}`' >> $env:GITHUB_STEP_SUMMARY
           '- sha256: `${{ steps.pack.outputs.sha256 }}`' >> $env:GITHUB_STEP_SUMMARY
           '- symbol sha256: `${{ steps.pack.outputs.symbol_sha256 }}`' >> $env:GITHUB_STEP_SUMMARY

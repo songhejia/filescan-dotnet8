@@ -10,6 +10,8 @@ inicio: ~
 fim: ~
 ---
 
+> Registro histórico: o ticket foi escrito com .NET 10; a branch atual tem todos os projetos em `net8.0`.
+
 # FS-041 — Executar o scan do worker em thread com pilha fixa (independente do ulimit -s)
 
 ## Contexto

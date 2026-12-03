@@ -3,15 +3,15 @@
   <!--
     Directory.Build.props — FileScan
     Microserviço validador de arquivos (antimalware via ClamAV + validação estrutural).
-    Convenções alinhadas ao portfólio ProjectStandard (.NET 10, nullable, CPM).
+    Convenções alinhadas ao portfólio ProjectStandard (.NET 8, nullable, CPM).
   -->
 
   <PropertyGroup>
-    <TargetFramework>net10.0</TargetFramework>
+    <TargetFramework>net8.0</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <RootNamespace>FileScan</RootNamespace>
-    <Version>0.4.0</Version>
+    <Version>0.5.0</Version>
   </PropertyGroup>
 
   <!--

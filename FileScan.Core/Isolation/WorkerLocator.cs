@@ -30,7 +30,7 @@ internal static class WorkerLocator
         if (host is null)
         {
             error = "o host 'dotnet' não foi encontrado (aplicação self-contained/single-file sem runtime instalado?). " +
-                    "O FileScan.Worker é framework-dependent e precisa do runtime .NET 10 no servidor; defina DOTNET_HOST_PATH ou instale o runtime.";
+                    "O FileScan.Worker é framework-dependent e precisa do runtime .NET 8 no servidor; defina DOTNET_HOST_PATH ou instale o runtime.";
             return null;
         }
 

@@ -102,7 +102,7 @@ shipped inside the NuGet package. What this gives you, and what it does not:
 - **Not a sandbox:** the worker runs with the host's identity and filesystem/network access. Isolation protects
   *availability*; it does not contain code execution in the worker. The 0.3.0 pre-Open guard remains the first layer
   inside the worker, and the residual gaps listed for it no longer take the host down.
-- **Deployment:** the host must be allowed to start child processes and have the .NET 10 runtime. Azure App Service:
+- **Deployment:** the host must be allowed to start child processes and have the .NET 8 runtime. Azure App Service:
   dedicated plan (B1+) or a Linux container; Free/Shared restrict child processes. `Isolation = InProcess` is unsafe
   for hostile PDFs.
 
@@ -129,7 +129,7 @@ dentro do pacote NuGet. O que isso garante e o que não garante:
 - **Não é sandbox:** o worker roda com a identidade e o acesso a arquivos/rede do hospedeiro. A isolação protege a
   *disponibilidade*; não contém execução de código no worker. A guarda pré-Open da 0.3.0 segue como primeira camada
   dentro do worker, e as lacunas residuais dela deixam de derrubar o hospedeiro.
-- **Implantação:** o hospedeiro precisa poder iniciar processos filhos e ter o runtime .NET 10. Azure App Service:
+- **Implantação:** o hospedeiro precisa poder iniciar processos filhos e ter o runtime .NET 8. Azure App Service:
   plano dedicado (B1+) ou contêiner Linux; Free/Shared restringem processos filhos. `Isolation = InProcess` é
   inseguro para PDF hostil.
 
